@@ -117,27 +117,53 @@ export function load() {
 export function series(goals, year) {
   return months.map((month, i) => {
     const cutoff = new Date(year, i + 1, 0, 23, 59, 59).getTime();
+
     const eligible = goals.filter(
-      (r) => new Date(r.createdAt).getTime() <= cutoff,
+      (g) => new Date(g.createdAt).getTime() <= cutoff
     );
-    const values = eligible.map((r) => {
-      const snapshots = (r.progressHistory || [])
+
+    function progressAtMonth(g) {
+      const snapshots = (g.progressHistory || [])
         .filter((h) => new Date(h.at).getTime() <= cutoff)
         .sort((a, b) => new Date(b.at) - new Date(a.at));
-      const completions = (r.history || []).filter(
-        (h) => h.to === "Completed" && new Date(h.at).getTime() <= cutoff,
+
+      const completions = (g.history || []).filter(
+        (h) =>
+          h.to === "Completed" &&
+          new Date(h.at).getTime() <= cutoff
       );
+
       return completions.length
         ? 100
         : snapshots.length
-          ? snapshots[0].progress
-          : 0;
-    });
-    return {
+        ? snapshots[0].progress
+        : 0;
+    }
+
+    const values = eligible.map(progressAtMonth);
+
+    const result = {
       month: month.slice(0, 3),
       progress: values.length
         ? Math.round(values.reduce((a, b) => a + b, 0) / values.length)
         : 0,
     };
+
+    categories.forEach((category) => {
+      const categoryGoals = eligible.filter(
+        (g) => g.category === category
+      );
+
+      const categoryValues = categoryGoals.map(progressAtMonth);
+
+      result[category] = categoryValues.length
+        ? Math.round(
+            categoryValues.reduce((a, b) => a + b, 0) /
+              categoryValues.length
+          )
+        : null;
+    });
+
+    return result;
   });
 }

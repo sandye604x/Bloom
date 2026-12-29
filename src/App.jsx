@@ -65,11 +65,30 @@ const blank = () => ({
   progress: 0,
   status: "On Track",
 });
-function Ring({ value }) {
+function Ring({ value, categories = [] }) {
+  let position = 0;
+   const segments = categories.map((category) => {
+    const contribution =
+      categories.reduce((sum, c) => sum + c.count, 0) > 0
+        ? (category.progress * category.count) /
+          categories.reduce((sum, c) => sum + c.count, 0)
+        : 0;
+
+    const start = position;
+    position += contribution;
+
+    return `${category.color} ${start}% ${position}%`;
+  });
+
+  const gradient = `conic-gradient(
+    ${segments.join(", ")},
+    #e5edf9 ${position}% 100%
+  )`;
+
   return (
     <div
       className="ring"
-      style={{ background: `conic-gradient(#4779ce ${value}%,#e5edf9 0)` }}
+      style={{ background: gradient }}
     >
       <div>
         <strong>{value}%</strong>
@@ -147,13 +166,14 @@ export default function App() {
       progress: avg(goals.filter((g) => g.category === name)),
       color: [
         "#5784d4",
-        "#8a85d7",
+        "#C65A91",
         "#62aba6",
-        "#d5a36c",
-        "#b189cb",
+        "#E59A45",
+        "#8057B5",
         "#d995a6",
         "#68a9d4",
         "#86ad86",
+        "#8a85d7",
         "#8b9bb0",
       ][i],
     }))
@@ -379,19 +399,36 @@ export default function App() {
     </div>
   );
   const chart = (
-    <div className="chart">
-      <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={trend}>
-          <CartesianGrid vertical={false} stroke="#edf2f8" />
-          <XAxis dataKey="month" tick={{ fontSize: 11 }} />
-          <YAxis domain={[0, 100]} unit="%" tick={{ fontSize: 11 }} />
-          <Tooltip formatter={(v) => `${v}%`} />
+  <div className="chart">
+    <ResponsiveContainer width="100%" height="100%">
+      <AreaChart data={trend}>
+        <CartesianGrid vertical={false} stroke="#edf2f8" />
+
+        <XAxis dataKey="month" tick={{ fontSize: 11 }} />
+
+        <YAxis
+          domain={[0, 100]}
+          unit="%"
+          tick={{ fontSize: 11 }}
+        />
+
+        <Tooltip formatter={(value) => `${value}%`} />
+
+        <Legend />
+
+        {byCategory.map((category) => (
           <Area
-            dataKey="progress"
-            stroke="#4779ce"
-            strokeWidth={3}
-            fill="#e1ebfb"
+            key={category.name}
+            type="monotone"
+            dataKey={category.name}
+            name={category.name}
+            stroke={category.color}
+            strokeWidth={2.5}
+            fill={category.color}
+            fillOpacity={0.05}
+            connectNulls={false}
           />
+          ))}
         </AreaChart>
       </ResponsiveContainer>
     </div>
@@ -465,7 +502,7 @@ export default function App() {
               <div className="dashboard-grid">
                 <section className="card ring-card">
                   <h2>Annual progress</h2>
-                  <Ring value={overall} />
+                  <Ring value={overall} categories={byCategory} />
                   <p>You're growing at your own pace.</p>
                   <div className="split">
                     <span>{completed} completed</span>
