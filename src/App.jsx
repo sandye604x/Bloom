@@ -1,3 +1,5 @@
+import AnnualProgress from "./components/AnnualProgress";
+import MonthlyProgress from "./components/MonthlyProgress";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   Flower2,
@@ -65,38 +67,7 @@ const blank = () => ({
   progress: 0,
   status: "On Track",
 });
-function Ring({ value, categories = [] }) {
-  let position = 0;
-   const segments = categories.map((category) => {
-    const contribution =
-      categories.reduce((sum, c) => sum + c.count, 0) > 0
-        ? (category.progress * category.count) /
-          categories.reduce((sum, c) => sum + c.count, 0)
-        : 0;
 
-    const start = position;
-    position += contribution;
-
-    return `${category.color} ${start}% ${position}%`;
-  });
-
-  const gradient = `conic-gradient(
-    ${segments.join(", ")},
-    #e5edf9 ${position}% 100%
-  )`;
-
-  return (
-    <div
-      className="ring"
-      style={{ background: gradient }}
-    >
-      <div>
-        <strong>{value}%</strong>
-        <small>annual progress</small>
-      </div>
-    </div>
-  );
-}
 function Pill({ status }) {
   return (
     <span className={"pill " + status.replace(" ", "-").toLowerCase()}>
@@ -398,41 +369,9 @@ export default function App() {
       ))}
     </div>
   );
-  const chart = (
-  <div className="chart">
-    <ResponsiveContainer width="100%" height="100%">
-      <AreaChart data={trend}>
-        <CartesianGrid vertical={false} stroke="#edf2f8" />
-
-        <XAxis dataKey="month" tick={{ fontSize: 11 }} />
-
-        <YAxis
-          domain={[0, 100]}
-          unit="%"
-          tick={{ fontSize: 11 }}
-        />
-
-        <Tooltip formatter={(value) => `${value}%`} />
-
-        <Legend />
-
-        {byCategory.map((category) => (
-          <Area
-            key={category.name}
-            type="monotone"
-            dataKey={category.name}
-            name={category.name}
-            stroke={category.color}
-            strokeWidth={2.5}
-            fill={category.color}
-            fillOpacity={0.05}
-            connectNulls={false}
-          />
-          ))}
-        </AreaChart>
-      </ResponsiveContainer>
-    </div>
-  );
+ const chart = (
+     <MonthlyProgress trend={trend} byCategory={byCategory} />
+ );
   return (
     <div className="shell">
       <aside className={"sidebar " + (menu ? "open" : "")}>
@@ -502,7 +441,7 @@ export default function App() {
               <div className="dashboard-grid">
                 <section className="card ring-card">
                   <h2>Annual progress</h2>
-                  <Ring value={overall} categories={byCategory} />
+                  <AnnualProgress value={overall} categories={byCategory} />
                   <p>You're growing at your own pace.</p>
                   <div className="split">
                     <span>{completed} completed</span>
@@ -831,7 +770,7 @@ export default function App() {
               <div className="dashboard-grid">
                 <section className="card ring-card">
                   <h2>Annual progress</h2>
-                  <Ring value={overall} />
+                  <AnnualProgress value={overall} categories={byCategory} />
                   <p>
                     {completed} completed · {total - completed} outstanding
                   </p>
@@ -903,45 +842,37 @@ export default function App() {
                   )}
                 </section>
               </div>
-              <div className="dashboard-grid equal">
-                <section className="card">
-                  <h2>Most progress</h2>
-                  {goals
-                    .slice()
-                    .sort((a, b) => progress(b) - progress(a))
-                    .slice(0, 5)
-                    .map((g) => (
-                      <div className="simple-row" key={g.id}>
-                        {g.title}
-                        <b>{progress(g)}%</b>
-                      </div>
-                    ))}
-                </section>
-                <section className="card">
-                  <h2>Needs attention / overdue</h2>
-                  {goals
-                    .filter(
-                      (g) =>
-                        g.status === "Off Track" ||
-                        (g.status !== "Completed" &&
-                          g.targetDate &&
-                          g.targetDate < new Date().toISOString().slice(0, 10)),
-                    )
-                    .map((g) => (
-                      <div className="simple-row" key={g.id}>
-                        {g.title}
-                        <Pill status={g.status} />
-                      </div>
-                    ))}
-                  {!goals.some(
-                    (g) =>
-                      g.status === "Off Track" ||
-                      (g.status !== "Completed" &&
-                        g.targetDate &&
-                        g.targetDate < new Date().toISOString().slice(0, 10)),
-                  ) && <p className="muted">Nothing urgent.</p>}
-                </section>
-              </div>
+              
+               <section className="card">
+  <h2>Resolution Overview</h2>
+
+  <div className = "resolution-table">
+    <div className="resolution-header">
+      <span>Resolution</span>
+      <span>Progress</span>
+      <span>Status</span>
+  </div>
+
+  {goals.length === 0 ? (
+    <p className="muted">No resolutions added yet.</p>
+  ) : (
+    goals
+      .slice()
+      .sort((a, b) => progress(b) - progress(a))
+      .map((g) => (
+        <div className="resolution-row" key={g.id}>
+  <span>{g.title}</span>
+
+  <strong>{progress(g)}%</strong>
+
+  <div className="resolution-status">
+    <Pill status={g.status} />
+  </div>
+</div>
+      ))
+  )}
+  </div>
+</section>
             </>
           )}
           {page === "Annual Review" && (
@@ -961,7 +892,7 @@ export default function App() {
               <div className="dashboard-grid">
                 <section className="card ring-card">
                   <h2>Overall progress</h2>
-                  <Ring value={overall} />
+                  <AnnualProgress value={overall} categories={byCategory}/>
                 </section>
                 <section className="card">
                   <h2>Monthly summary</h2>

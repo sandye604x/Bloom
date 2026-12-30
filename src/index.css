@@ -790,3 +790,78 @@ legend {
   color: #526985;
 }
 
+/* Recent status changes */
+
+.activity {
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.activity b {
+  font-size: 14px;
+}
+
+.activity p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Resolution Overview */
+
+.resolution-table {
+  width: 100%;
+}
+
+.resolution-header,
+.resolution-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 90px 110px;
+  align-items: center;
+  column-gap: 15px;
+}
+
+.resolution-header {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  padding: 12px 0;
+  border-bottom: 1px solid #e5edf5;
+}
+
+.resolution-row {
+  padding: 16px 0;
+  border-bottom: 1px solid #e5edf5;
+  font-size: 14px;
+}
+
+/* Progress column */
+.resolution-header span:nth-child(2),
+.resolution-row strong {
+  text-align: center;
+  justify-self: center;
+}
+
+/* Status column */
+.resolution-header span:nth-child(3),
+.resolution-status {
+  justify-self: center;
+}
+
+.resolution-status {
+  display: flex;
+  align-items:center;
+  justify-content: center;
+}
+
+
+@media (max-width: 600px) {
+  .resolution-header,
+  .resolution-row {
+    grid-template-columns: minmax(0, 1fr) 65px 85px;
+    gap: 8px;
+  }
+
+  .resolution-row {
+    font-size: 12px;
+  }
+}
