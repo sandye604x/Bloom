@@ -95,8 +95,8 @@ small,
   white-space: nowrap;
 }
 .nav-label {
-  font-size: 10px;
-  letter-spacing: 0.15em;
+  font-size: 11px;
+  letter-spacing: 0.13em;
   font-weight: 800;
   color: #a7b4c5;
   margin: 0 14px 18px;
@@ -123,6 +123,35 @@ small,
   background: #edf4ff;
   color: #4779ce;
 }
+
+/* Progress Reminders button */
+
+.sidebar .notification-trigger {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 13px 15px;
+  margin-bottom: 6px;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: #7185a0;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  background: #edf4ff;
+  color: #4779ce;
+}
+
+.sidebar .notification-trigger:hover,
+.sidebar .notification-trigger:focus-visible {
+  background: #edf4ff;
+  color: #4779ce;
+}
+
 .sidebar-quote {
   margin-top: auto;
   background: #eef5ff;
@@ -139,6 +168,58 @@ small,
 .sidebar-quote small {
   font-size: 10px;
 }
+
+/* Progress Notifications panel */
+
+.progress-notifications {
+  position: fixed;
+  top: 75px;
+  right: 25px;
+  width: 340px;
+  max-width: calc(100vw - 30px);
+  background: #ffffff;
+  border: 1px solid #e6edf6;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 12px 35px rgba(35, 69, 108, 0.15);
+  z-index: 1000;
+}
+
+.notification-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.notification-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: 16px;
+  color: #344e72;
+}
+
+.notification-header svg {
+  color: #4779ce;
+}
+
+.progress-notifications .muted {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .progress-notifications {
+    top: 65px;
+    right: 15px;
+    left: 15px;
+    width: auto;
+  }
+}
+
 .main {
   min-width: 0;
   flex: 1;
@@ -451,6 +532,28 @@ td .bar {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 17px;
 }
+
+/* Monthly Check-ins: pastel card colours */
+
+.months .month:nth-child(4n + 1) {
+  background-color: #FCEAF3;
+  border-color: #F3C8DD;
+}
+
+.months .month:nth-child(4n + 2) {
+  background-color: #F0EBFA;
+  border-color: #DCD0F2;
+}
+
+.months .month:nth-child(4n + 3) {
+  background-color: #EAF4EC;
+  border-color: #CBE5D0;
+}
+
+.months .month:nth-child(4n + 4) {
+  background-color: #FFF0E8;
+  border-color: #F5D7C5;
+}
 .month {
   display: flex;
   align-items: center;
@@ -480,6 +583,66 @@ td .bar {
 .check-editor {
   margin-top: 20px;
 }
+
+/* Monthly Reflection History */
+
+.check-editor .reflection-history {
+  font-family: inherit;
+  font-size: 13px;
+  color: #344e72;
+}
+
+.check-editor .reflection-history strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.check-editor .reflection-history small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: #7890ad;
+  margin-bottom: 10px;
+}
+
+.check-editor .reflection-history p {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #344e72;
+  margin: 0;
+}
+
+/* Read-only Reflection History box */
+
+.check-editor .reflection-history-box {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px;
+  background-color: #f3f5f8;
+  border: 1px solid #dce4ee;
+  border-radius: 9px;
+  box-sizing: border-box;
+}
+
+.check-editor .reflection-history-box p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #344e72;
+}
+/* Monthly Reflection buttons */
+ 
+.check-editor button.primary,
+.check-editor button.secondary {
+  font-size: 13px;
+  padding: 10px 12px;
+}
+
 .section-head {
   display: flex;
   align-items: center;

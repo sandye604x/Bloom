@@ -8,6 +8,7 @@ import {
   ChartNoAxesCombined,
   BookOpen,
   Settings,
+  Bell,
 } from "lucide-react";
 
 const pages = [
@@ -19,7 +20,7 @@ const pages = [
   ["Settings", Settings],
 ];
 
-export default function Sidebar({ page, menu, onNavigate }) {
+export default function Sidebar({ page, menu, onNavigate, onToggleNotifications }) {
   return (
     <aside className={"sidebar " + (menu ? "open" : "")}>
       <div className="brand">
@@ -35,8 +36,12 @@ export default function Sidebar({ page, menu, onNavigate }) {
         </div>
       </div>
 
-      <div className="nav-label">YOUR WORKSPACE</div>
+      <div className="nav-label">💗MY SPACE</div>
 
+       <button type="button" className="notification-trigger" aria-label="Progress reminders" onClick={onToggleNotifications}>
+          <Bell size={18} />
+          <span>Progress Reminders</span>
+      </button>
       <nav>
         {pages.map(([name, Icon]) => (
           <button

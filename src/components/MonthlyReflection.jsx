@@ -29,12 +29,11 @@ export default function MonthlyReflection({
 
       <form className="form-grid" onSubmit={onSave}>
         {[
-          ["reflection", "Overall reflection"],
-          ["wentWell", "What went well?"],
-          ["better", "What could have gone better?"],
-          ["challenges", "Challenges encountered"],
-          ["lessons", "Lessons learned"],
-          ["priorities", "Priorities for next month"],
+           ["reflection", "Overall reflection"],
+           ["wentWell", "What went well?"],
+           ["better", "What could have gone better?"],
+           ["lessons", "Lessons learned"],
+           ["priorities", "Priorities for next month"],
         ].map(([k, label]) => (
           <label key={k}>
             {label}
@@ -49,6 +48,34 @@ export default function MonthlyReflection({
             />
           </label>
         ))}
+
+        <div className="reflection-history">
+          <strong>Reflection History</strong>
+
+        <div className="reflection-history-box">
+          {checkForm.updatedAt && checkForm.reflection ? (
+            <>
+             <small>
+                Last saved:{" "}
+                 {new Date(checkForm.updatedAt).toLocaleDateString(
+                  "en-GB",
+                  {
+                    day: "numeric",
+                    month: "long",
+                     year: "numeric",
+                  }
+                )}
+              </small>
+
+        <p>{checkForm.reflection}</p>
+      </>
+    ) : (
+      <p className="muted">
+        Your saved reflection will appear here.
+      </p>
+    )}
+  </div>
+</div>
 
         {[
           ["progressIds", "Resolutions making progress"],

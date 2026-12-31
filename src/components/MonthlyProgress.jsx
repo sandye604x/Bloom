@@ -27,7 +27,15 @@ function MonthlyProgress({ trend, byCategory }) {
 
           <Tooltip formatter={(value) => `${value}%`} />
 
-          <Legend />
+          <Legend
+            verticalAlign="bottom"
+            align="center"
+            iconSize={9}
+            wrapperStyle={{
+            fontSize: "12px",
+            paddingTop: "12px",
+            lineHeight: "22px",
+            }} />
 
           {byCategory.map((category) => (
             <Area

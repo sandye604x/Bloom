@@ -16,6 +16,7 @@ import GoalForm from "./components/GoalForm";
 import Sidebar from "./components/Sidebar";
 import ResolutionDetails from "./components/ResolutionDetails";
 import ShareProgress from "./components/ShareProgress.jsx";
+import ProgressNotifications from "./components/ProgressNotifications";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   Flower2,
@@ -94,6 +95,7 @@ export default function App() {
     [shareNote, setShareNote] = useState(""),
     [includeReflection, setIncludeReflection] = useState(false),
     [toast, setToast] = useState("");
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const year = data.year,
     goals = data.goals.filter((g) => g.year === year),
     checkins = data.checkins.filter((c) => c.year === year),
@@ -242,7 +244,7 @@ export default function App() {
   }
   function openMonth(i) {
     setMonth(i);
-    const saved = checkins.find((c) => c.month === i);
+    const saved = checkins.find((c) => c.month === i && c.year === year);
     setCheckForm(
       saved
         ? { ...saved }
@@ -337,7 +339,13 @@ export default function App() {
   return (
     <div className="shell">
      
-     <Sidebar page={page} menu={menu} onNavigate={navigate} />
+     <Sidebar page={page} menu={menu} onNavigate={navigate} onToggleNotifications = {() =>
+        setNotificationsOpen((previous) => !previous)} />
+
+        {notificationsOpen && (
+          <ProgressNotifications goals = {goals}
+           onClose={() => setNotificationsOpen(false)} />
+      )}
 
       {menu && (
         <button
@@ -356,7 +364,7 @@ export default function App() {
             <Menu />
           </button>
           <span>
-            Your workspace / <b>{page}</b>
+            My Space / <b>{page}</b>
           </span>
           <span className="year-tag">{year}</span>
         </div>
@@ -426,7 +434,7 @@ export default function App() {
               {heading(
                 "PAUSE & REFLECT",
                 "Monthly check-ins",
-                `Look back on your progress in ${year}.`,
+                `Let's check in my progress`,
               )}
               
              <MonthCards checkins={checkins} onOpenMonth={openMonth} />

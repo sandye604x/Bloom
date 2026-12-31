@@ -36,7 +36,11 @@ export default function StatusBreakdown({ total, completed, on, off }) {
               </Pie>
 
               <Tooltip />
-              <Legend />
+              <Legend verticalAlign="bottom" align="center" iconSize={9} wrapperStyle={{
+                fontSize: "12px",
+                paddingTop: "12px",
+                lineHeight: "22px",
+              }} />
             </PieChart>
           </ResponsiveContainer>
         </div>
