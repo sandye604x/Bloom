@@ -564,11 +564,16 @@ legend {
   justify-content: center;
   padding: 18px;
 }
+
+.share-options {
+  margin-top: 24px;
+}
+
 .modal {
   background: white;
   border-radius: 16px;
   width: min(650px, 100%);
-  max-height: 90vh;
+  max-height: 85vh;
   overflow: auto;
   padding: 25px;
   box-shadow: 0 20px 80px #0d244c55;
@@ -809,13 +814,31 @@ legend {
 /* Resolution Overview */
 
 .resolution-table {
-  width: 100%;
+  overflow-x:auto;
+}
+
+/* Keep resolution names visible during horizontal scrolling */
+.table-wrap th:first-child,
+.table-wrap td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #fff;
+  min-width: 180px;
+  max-width: 240px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Keep the table heading above the rows */
+.table-wrap th:first-child {
+  z-index: 3;
 }
 
 .resolution-header,
 .resolution-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 90px 110px;
+  grid-template-columns: minmax(0, 2fr) 100px 120px 100px;
   align-items: center;
   column-gap: 15px;
 }
@@ -841,6 +864,10 @@ legend {
   justify-self: center;
 }
 
+.resolution-row > span:first-child {
+  min-width: 0;
+}
+
 /* Status column */
 .resolution-header span:nth-child(3),
 .resolution-status {
@@ -851,6 +878,12 @@ legend {
   display: flex;
   align-items:center;
   justify-content: center;
+  min-width:0;
+}
+.resolution-row .flagged-month {
+  grid-column: 4;
+  justify-content:center;
+  text-align: center;
 }
 
 
@@ -863,5 +896,146 @@ legend {
 
   .resolution-row {
     font-size: 12px;
+  }
+}
+/* Share your progress keepsake */
+
+.bloom-keepsake {
+  background: #fefefe;
+  border: 2px solid #f1f1f1;
+  border-radius: 22px;
+  padding: 28px;
+  color: #607caa;
+  text-align: left;
+}
+
+.keepsake-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.keepsake-header svg {
+  color:#4779ce;
+}
+
+.keepsake-header h2 {
+  color: #2b4567;
+  font-size: 28px;
+  margin: 10px 0;
+}
+
+.keepsake-header p {
+  color: #2b4567;
+}
+
+.keepsake-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.keepsake-stat {
+  padding: 18px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.progress-stat {
+  background:  #F5D9E8;
+}
+
+.completed-stat {
+  background: #DCEEE5;
+}
+.keepsake-stat span {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.keepsake-stat strong {
+  display: block;
+  font-size: 28px;
+  color: #2b4567;
+}
+
+.keepsake-section {
+  background: #fff;
+  padding: 18px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+}
+
+.keepsake-section h3 {
+  color:#2b4567;
+  margin: 0 0 10px;
+}
+
+.keepsake-section p {
+  margin: 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.lessons-section {
+  background: #eee7fa;
+}
+
+.reflection-section {
+  background: #e5f3eb;
+}
+
+.keepsake-footer {
+  text-align: center;
+  font-style: italic;
+  color: #946b85;
+  margin-top: 22px;
+}
+
+@media (max-width: 480px) {
+  .keepsake-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .bloom-keepsake {
+    padding: 18px;
+  }
+}
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .bloom-keepsake,
+  .bloom-keepsake * {
+    visibility: visible;
+  }
+
+  .bloom-keepsake {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    box-sizing: border-box;
+    width: 180mm;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+
+    margin: 0;
+    padding: 28px;
+
+    border-radius: 22px;
+    box-shadow: none;
+
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 }
